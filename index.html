@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>מה קורה לי בחירום? — אפליקציה לנוער</title>
+<style>
+  :root{
+    --bg1:#fff7ed;
+    --bg2:#eff6ff;
+    --card:#ffffff;
+    --ink:#1f2937;
+    --muted:#475569;
+    --blue:#38bdf8;
+    --teal:#14b8a6;
+    --pink:#f472b6;
+    --yellow:#f59e0b;
+    --red:#ef4444;
+    --green:#10b981;
+    --shadow:0 10px 30px rgba(15,23,42,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:var(--ink);
+  }
+  .app{
+    max-width:820px;
+    margin:0 auto;
+    padding:18px 14px 90px;
+  }
+  .hero{
+    background:linear-gradient(135deg,#fde68a,#93c5fd 55%,#f9a8d4);
+    border-radius:28px;
+    padding:22px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .hero h1{
+    margin:0 0 10px;
+    font-size:32px;
+    line-height:1.15;
+  }
+  .hero p{
+    margin:0;
+    font-size:17px;
+    line-height:1.7;
+    color:#334155;
+  }
+  .progressWrap{
+    background:rgba(255,255,255,.8);
+    border-radius:18px;
+    padding:12px 14px;
+    margin-top:14px;
+  }
+  .progressMeta{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .track{
+    height:12px;
+    background:#e2e8f0;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--yellow),var(--teal),var(--blue));
+    transition:width .25s ease;
+  }
+  .homeGrid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+  .navCard{
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .navCard:active{transform:scale(.99)}
+  .navTitle{
+    font-size:21px;
+    font-weight:900;
+    margin-bottom:6px;
+  }
+  .navText{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:15px;
+  }
+  .pill{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:#e0f2fe;
+    color:#0c4a6e;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+  .toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  button{
+    border:none;
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+  }
+  .backBtn{background:#e2e8f0;color:#0f172a}
+  .primary{background:var(--blue);color:white}
+  .danger{background:var(--red);color:white}
+  .soft{background:#f8fafc;color:#0f172a}
+  h2{
+    font-size:28px;
+    line-height:1.2;
+    margin:0 0 10px;
+  }
+  h3{
+    font-size:20px;
+    margin:18px 0 8px;
+  }
+  .lead{
+    font-size:17px;
+    line-height:1.8;
+    color:#334155;
+    margin-bottom:8px;
+  }
+  .list{
+    margin:10px 0 0;
+    padding-right:20px;
+    line-height:1.9;
+    color:#334155;
+  }
+  .quote{
+    background:#fffbeb;
+    border-right:5px solid var(--yellow);
+    border-radius:16px;
+    padding:14px;
+    margin-top:14px;
+    line-height:1.8;
+  }
+  .callout{
+    background:#ecfeff;
+    border-right:5px solid var(--teal);
+    border-radius:16px;
+    padding:14px;
+    margin-top:14px;
+    line-height:1.8;
+  }
+  .warn{
+    background:#fef2f2;
+    border-right:5px solid var(--red);
+    border-radius:16px;
+    padding:14px;
+    margin-top:14px;
+    line-height:1.8;
+  }
+  .accordionItem{
+    background:white;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    margin-bottom:10px;
+  }
+  .accordionHead{
+    width:100%;
+    background:white;
+    color:#0f172a;
+    text-align:right;
+    padding:16px;
+    font-size:18px;
+    font-weight:900;
+  }
+  .accordionBody{
+    padding:0 16px 16px;
+    line-height:1.8;
+    color:#334155;
+    display:none;
+  }
+  .accordionItem.open .accordionBody{display:block}
+  .scenarioChoice{
+    width:100%;
+    text-align:right;
+    background:#f8fafc;
+    color:#0f172a;
+    margin-bottom:10px;
+  }
+  .feedback{
+    margin-top:14px;
+    padding:14px;
+    border-radius:18px;
+    line-height:1.8;
+  }
+  .ok{background:#dcfce7}
+  .no{background:#fee2e2}
+  .rangeWrap{
+    margin-top:14px;
+    background:white;
+    padding:16px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+  }
+  input[type=range]{width:100%}
+  .meter{
+    font-size:24px;
+    font-weight:900;
+    margin-top:10px;
+  }
+  .sos{
+    position:fixed;
+    left:16px;
+    bottom:16px;
+    background:var(--red);
+    color:white;
+    box-shadow:var(--shadow);
+    z-index:10;
+  }
+  .footerSpace{height:30px}
+  @media (min-width:720px){
+    .homeGrid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <div class="pill">אפליקציה לנוער • חירום מתמשך</div>
+    <h1>מה קורה לי בחירום?</h1>
+    <p>
+      לא צריך להיות “רגוע/ה” כדי להיות בסדר. המטרה כאן היא להבין מה עובר עליך,
+      לזהות מתי קשה מדי, ולדעת מה עושים עכשיו — בגוף, בראש, מול ההורים, בזמן אזעקה, ובימים שזה פשוט כבר יותר מדי.
+    </p>
+    <div class="progressWrap">
+      <div class="progressMeta">
+        <span>התקדמות בסימולציות</span>
+        <span id="progressText">0 מתוך 4 הושלמו</span>
+      </div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div id="home" class="homeGrid"></div>
+  <div id="view"></div>
+  <div class="footerSpace"></div>
+</div>
+
+<button class="sos" onclick="go('sos')">SOS</button>
+
+<script>
+const state = {
+  screen: 'home',
+  simIndex: 0,
+  simDone: 0,
+  feedback: null
+};
+
+const sections = [
+  { id:'map', icon:'🧠', title:'להבין מה קורה לי בחירום', text:'מפה ברורה של מה קורה בגוף, ברגש, במחשבות, בדמיון, בבית, בחברה ובסביבה.' },
+  { id:'signs', icon:'🔍', title:'איך מזהים מצוקה אצלי ואצל אחרים', text:'איך נראים סימני מצוקה, מה נורמלי, ומתי צריך לא להישאר לבד עם זה.' },
+  { id:'normal', icon:'😰', title:'מה נורמלי להרגיש בחירום', text:'פחד, עצב, כעס, קהות, דריכות, בלבול — ולמה זה לא אומר שמשהו לא בסדר איתך.' },
+  { id:'long', icon:'⏳', title:'חירום מתמשך: שחיקה, PTSD, חוסן וצמיחה', text:'איך המצב יכול להשפיע בטווח הקצר והארוך — ולא רק לכיוון של פגיעה.' },
+  { id:'parents', icon:'👨‍👩‍👧', title:'מה עושים כשההורים נלחצים', text:'איך לא לקחת על עצמך את כל הלחץ בבית, ואיך כן אפשר לעזור בלי לקרוס יחד איתם.' },
+  { id:'alarm', icon:'🚨', title:'אזעקה, בומים חזקים, ומה עושים עם הגוף', text:'מה לעשות בזמן אזעקה, בממ״ד, ואיך להשתמש בסקרנות פיזיולוגית מול הבומים.' },
+  { id:'tools', icon:'🛠', title:'כלים שעוזרים באמת', text:'עש״ן ד״ק, נשימה, דיבור עצמי, תנועה, קרקוע, ופנייה לעזרה.' },
+  { id:'scenario', icon:'🎯', title:'סימולציות', text:'תרגול קצר: מה היית עושה עכשיו?' },
+  { id:'distress', icon:'📊', title:'כמה זה קשה לי עכשיו?', text:'בדיקת עצמי מהירה + המלצה מותאמת.' }
+];
+
+const scenarios = [
+  {
+    title:'🚨 נשמעת אזעקה ואני שומע/ת גם בומים',
+    q:'מה הכי נכון לעשות בדקות האלה?',
+    choices:[
+      {t:'להישאר ולהקשיב אם זה באמת קרוב', ok:false, tip:'כשהאזעקה נשמעת — לא בודקים, פועלים. קודם מגיעים למקום המוגן.'},
+      {t:'ללכת מיד למרחב מוגן ואז לנסות להרגיע את הגוף', ok:true, tip:'בדיוק. קודם בטיחות, אחר כך וויסות.'},
+      {t:'לצלם או לשלוח הודעות תוך כדי', ok:false, tip:'ברגעים כאלה המוח צריך כיוון אחד ברור: להגיע למקום בטוח.'}
+    ],
+    learn:'בחירום אמיתי לא מחכים להרגיש מוכנים. פועלים קודם, נרגעים אחר כך.'
+  },
+  {
+    title:'😰 אני מוצף/ת, הראש לא מפסיק לרוץ',
+    q:'מה יעזור יותר?',
+    choices:[
+      {t:'לנסות להפסיק בכוח לחשוב', ok:false, tip:'מלחמה במחשבות בדרך כלל רק מגדילה אותן.'},
+      {t:'לעצור, להרגיש את הגוף, לנשום, ולומר לעצמי משפט אחד מרגיע', ok:true, tip:'נכון. הגוף קודם, אחר כך הראש.'},
+      {t:'להעמיד פנים שהכול בסדר', ok:false, tip:'הסתרה לא באמת מורידה לחץ — רק דוחה אותו.'}
+    ],
+    learn:'כשהמערכת מוצפת, לא מתחילים מהיגיון. מתחילים מגוף ונשימה.'
+  },
+  {
+    title:'👩 בבית יש מתח, וההורים כבר עצבניים',
+    q:'מה הכי נכון לזכור?',
+    choices:[
+      {t:'אני צריך/ה להרגיע את כולם לבד', ok:false, tip:'לא. זה לא התפקיד שלך להחזיק את כל הבית.'},
+      {t:'אפשר להבין שהם בלחץ, ולחפש גם עבורי מבוגר/ת או תמיכה', ok:true, tip:'נכון. אמפתיה להורים לא אומרת לוותר על עצמך.'},
+      {t:'עדיף פשוט לשתוק ולא להפריע', ok:false, tip:'שתיקה לפעמים מגבירה בדידות. חשוב כן לפנות כשקשה.'}
+    ],
+    learn:'מותר לראות שההורים לחוצים, ועדיין לזכור שגם אתה צריך תמיכה.'
+  },
+  {
+    title:'📱 אני גולל/ת חדשות ונהיה לי יותר ויותר קשה',
+    q:'מה יעזור יותר?',
+    choices:[
+      {t:'להמשיך עד שאבין הכול', ok:false, tip:'יותר מידע לא תמיד מוריד חרדה. לפעמים הוא פשוט מציף יותר.'},
+      {t:'לעצור, לשאול מה אני באמת צריך/ה לדעת עכשיו, ולהתרחק קצת מהמסך', ok:true, tip:'נכון. שליטה על חשיפה היא חלק מחוסן.'},
+      {t:'להאשים את עצמי שאני חלש/ה', ok:false, tip:'הצפה ממידע בזמן מלחמה היא תגובה אנושית — לא חולשה.'}
+    ],
+    learn:'סינון מידע הוא לא בריחה. זו הגנה על המערכת שלך.'
+  }
+];
+
+function updateProgress(){
+  const text = document.getElementById('progressText');
+  const fill = document.getElementById('progressFill');
+  text.textContent = `${state.simDone} מתוך ${scenarios.length} הושלמו`;
+  fill.style.width = `${(state.simDone/scenarios.length)*100}%`;
+}
+
+function go(screen){
+  state.screen = screen;
+  state.feedback = null;
+  render();
+}
+
+function backHome(){
+  state.screen = 'home';
+  state.feedback = null;
+  render();
+}
+
+function homeCard(s){
+  return `
+    <div class="card navCard" onclick="go('${s.id}')">
+      <div class="navTitle">${s.icon} ${s.title}</div>
+      <div class="navText">${s.text}</div>
+    </div>
+  `;
+}
+
+function accordion(title, body){
+  const id = 'a' + Math.random().toString(36).slice(2);
+  return `
+    <div class="accordionItem" id="${id}">
+      <button class="accordionHead" onclick="document.getElementById('${id}').classList.toggle('open')">${title}</button>
+      <div class="accordionBody">${body}</div>
+    </div>
+  `;
+}
+
+function renderHome(){
+  document.getElementById('home').innerHTML = sections.map(homeCard).join('');
+  document.getElementById('view').innerHTML = '';
+}
+
+function renderMap(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>להבין מה קורה לי בחירום</h2>
+      <div class="lead">
+        בחירום המוח לא עובד “רגיל”. הוא עובר למצב הישרדות: לזהות סכנה, להאיץ תגובה, ולהחזיק אותך מוכן/ה.
+        בגלל זה אתה עלול/ה להרגיש שונה ממה שאת/ה רגיל/ה מעצמך — וזה לא אומר שמשהו נדפק בך.
+      </div>
+      ${accordion('🫀 בגוף', `
+        דופק מהיר, נשימה קצרה, בטן מתהפכת, כאבי ראש, עייפות, קושי להירדם, קפיצה מכל רעש.<br><br>
+        הגוף בעצם אומר: <b>אני דרוך כי אולי צריך לפעול מהר</b>.<br><br>
+        לפעמים זה נראה גם כמו חולשה, חוסר תיאבון, רעב מוגבר, כאבי שרירים או קושי להירגע גם כשכביכול כבר שקט.
+      `)}
+      ${accordion('😢 ברגש', `
+        פחד, כעס, עצב, בלבול, בושה, אשמה, קהות, אדישות, עצבנות, רגישות גבוהה.<br><br>
+        אפשר לעבור בין רגשות מהר מאוד: רגע אחד צוחק/ת, רגע אחר כך נשבר/ת. זה קורה כי המערכת עמוסה.
+      `)}
+      ${accordion('💭 במחשבות', `
+        “מה אם יקרה משהו?”, “אני לא אצליח”, “אני חייב/ת להיות מוכן/ה כל הזמן”, “אסור לי להירגע”.<br><br>
+        לפעמים יש גם קושי להתרכז, לשכוח דברים, או תחושה שהראש מלא כל הזמן.
+      `)}
+      ${accordion('🎬 בדמיון', `
+        הדמיון מתחיל לייצר תרחישים: מה יקרה אם..., מי ייפגע..., מה אם זה יקרה לי...<br><br>
+        דמיון בחירום יכול להפוך למכונת “סרטים” פנימית. זה לא אומר שזה באמת עומד לקרות — זה אומר שהמוח מנסה להתכונן.
+      `)}
+      ${accordion('👥 במעגלים המשפחתיים והחברתיים', `
+        לפעמים רוצים להיות לבד, ולפעמים נצמדים לאנשים. לפעמים עונים פחות, מתעצבנים יותר, או נהיים “קרים”.<br><br>
+        זה לא בהכרח כי כבר לא אכפת לך — הרבה פעמים זו פשוט דרך של המוח לחסוך אנרגיה.
+      `)}
+      ${accordion('🧱 במערכת האמונות', `
+        חירום יכול לערער דברים בסיסיים: “העולם בטוח”, “המבוגרים יודעים הכול”, “הבית תמיד מגן”.<br><br>
+        זה מבלבל. מצד שני, לאורך זמן אפשר גם לבנות אמונות חדשות וחזקות יותר: “אני יודע/ת לבקש עזרה”, “אני לא לבד”, “עברתי דברים קשים ואני עדיין פה”.
+      `)}
+      ${accordion('🌍 בסביבה', `
+        אזעקות, בומים, חדשות, שיחות בבית, קבוצות ווטסאפ, סרטונים, מבוגרים לחוצים — כל אלה נכנסים למערכת שלך גם אם לא ביקשת.<br><br>
+        חלק מחוסן הוא לדעת גם <b>לצמצם קלט</b>, לא רק להתמודד איתו.
+      `)}
+      <div class="quote">
+        הדבר הכי חשוב לזכור: הרבה ממה שאת/ה חווה עכשיו הוא תגובה נורמלית למצב לא נורמלי.
+      </div>
+    </div>
+  `;
+}
+
+function renderSigns(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>איך מזהים מצוקה אצלי ואצל אחרים?</h2>
+      <div class="lead">
+        לא כל קושי אומר שמשהו “לא בסדר”. אבל יש סימנים ששווה לשים לב אליהם — במיוחד אם הם חזקים, נמשכים, או מתחילים לפגוע ביום-יום.
+      </div>
+      <h3>אצלי</h3>
+      <ul class="list">
+        <li>אני לא ישן/ה כמו פעם או לא נרדם/ת עד מאוחר.</li>
+        <li>אני קופץ/ת מכל רעש, או דרוך/ה כל הזמן.</li>
+        <li>יש לי מחשבות שחוזרות שוב ושוב.</li>
+        <li>אני מתעצבן/ת מהר, בוכה מהר, או להפך — לא מרגיש/ה כלום.</li>
+        <li>אני מסתגר/ת, פחות מדבר/ת, פחות נפגש/ת.</li>
+        <li>אני גולל/ת בלי סוף חדשות למרות שזה עושה לי רע.</li>
+        <li>קשה לי להתרכז, ללמוד, לזכור, או לסיים דברים פשוטים.</li>
+      </ul>
+
+      <h3>אצל מישהו אחר</h3>
+      <ul class="list">
+        <li>שינוי חד בהתנהגות: יותר שקט/ה, יותר תוקפני/ת, יותר נסגר/ת.</li>
+        <li>הומור מאוד שחור או אמירות של ייאוש שלא היו קודם.</li>
+        <li>קושי קיצוני להיפרד מהטלפון / מהחדשות / מהמבוגרים.</li>
+        <li>משפטים כמו: “אין טעם”, “לא אכפת לי”, “עזבו אותי”.</li>
+        <li>בכי, התפרצויות, או קיפאון מול דברים קטנים יחסית.</li>
+      </ul>
+
+      <div class="warn">
+        מתי לא נשארים עם זה לבד?<br>
+        אם יש תחושה שמישהו מתפרק, מסוכן לעצמו, לא מצליח לתפקד בכלל, או מדבר על חוסר טעם להמשיך — פונים מיד למבוגר אחראי, איש מקצוע, או מוקד סיוע.
+      </div>
+
+      <div class="callout">
+        טיפ לנוער: לא צריך “אבחנה” כדי לבקש עזרה. מספיק להגיד: קשה לי יותר מדי.
+      </div>
+    </div>
+  `;
+}
+
+function renderNormal(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>מה נורמלי להרגיש בחירום?</h2>
+      <div class="lead">
+        הרבה נוער שואל את עצמו: “זה נורמלי שאני מרגיש/ה ככה?” ברוב המקרים — כן.
+      </div>
+      <ul class="list">
+        <li>נורמלי לפחד כשיש טילים, נפילות, הרס ומוות.</li>
+        <li>נורמלי להרגיש גם פחד וגם אדישות באותו זמן.</li>
+        <li>נורמלי להיות לפעמים “רגיל/ה לגמרי” ואז פתאום מוצף/ת.</li>
+        <li>נורמלי להיות עצבני/ת יותר, רגיש/ה יותר, או שקט/ה יותר.</li>
+        <li>נורמלי לרצות גם חברה וגם שקט.</li>
+        <li>נורמלי לצחוק לפעמים גם בתוך מצב קשה. זה לא אומר שלא אכפת לך.</li>
+      </ul>
+      <div class="quote">
+        הבעיה היא לא עצם הפחד. הפחד הוא מערכת הגנה. השאלה היא איך לא נותנים לו לנהל את כל החיים.
+      </div>
+      <h3>מה פחות כדאי?</h3>
+      <ul class="list">
+        <li>להשוות את עצמך לאחרים: “כולם מתמודדים יותר טוב ממני”.</li>
+        <li>להגיד לעצמך שאת/ה חלש/ה כי קשה לך.</li>
+        <li>להאמין שאם קשה לך — זה אומר שמשהו השתבש בך.</li>
+      </ul>
+    </div>
+  `;
+}
+
+function renderLong(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>חירום מתמשך: טווח קצר, טווח ארוך, וגם חוסן</h2>
+      <div class="lead">
+        חירום ממושך ומסוכן לא משפיע רק “באותו רגע”. לפעמים הוא ממשיך בגוף ובנפש גם אחר כך.
+      </div>
+
+      ${accordion('⏱ בטווח הקצר', `
+        דריכות, קושי לישון, דופק מהיר, רגישות לרעש, מחשבות שחוזרות, עצבנות, בכי, ניתוק, פחות ריכוז, צורך בשליטה.
+      `)}
+      ${accordion('📌 בטווח הארוך', `
+        לפעמים הסימנים נשארים גם כשהמצב נרגע יחסית. זה יכול להיראות כמו הימנעות, זיכרונות פולשניים, סיוטים, תחושת סכנה מתמדת, או קושי להאמין שאפשר באמת להירגע.<br><br>
+        אצל חלק מהאנשים זה יכול להתפתח לכיוון של פוסט-טראומה (PTSD), במיוחד אם החשיפה הייתה חזקה, ממושכת, או בלי מספיק תמיכה.
+      `)}
+      ${accordion('🌱 אבל זה לא רק לכיוון של פגיעה', `
+        יש גם דבר כזה חוסן וצמיחה פוסט-טראומטית. זה לא אומר שהיה “טוב” שקרה משהו קשה, אלא שאפשר לצאת ממנו עם כוחות חדשים:<br><br>
+        יותר הבנה של עצמך, יותר יכולת לבקש עזרה, קשרים יותר עמוקים, תחושת משמעות, ידיעה שעברת דברים קשים ואת/ה עדיין פה.
+      `)}
+      ${accordion('🤝 מה משפיע על הכיוון?', `
+        תמיכה של אנשים, שינה, הפחתת הצפה, יכולת לדבר, תחושת שליטה קטנה, חוויות של הצלחה בתוך החירום, ופנייה לעזרה כשצריך.
+      `)}
+
+      <div class="warn">
+        אם יש סיוטים, הימנעות קיצונית, קיפאון, תחושת סכנה תמידית, או תפקוד שנפגע לאורך זמן — זה לא אומר שנדפקת. זה כן אומר שכדאי לפנות לעזרה מקצועית.
+      </div>
+    </div>
+  `;
+}
+
+function renderParents(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>מה עושים כשההורים נלחצים?</h2>
+      <div class="lead">
+        כשמבוגרים לחוצים, זה יכול להרגיש כאילו הקרקע עצמה לא יציבה. הרבה נוער מרגיש אז שהוא צריך “להחזיק” את ההורה, את האחים, או את כל הבית.
+      </div>
+      <h3>מה חשוב לזכור</h3>
+      <ul class="list">
+        <li>אם ההורים לחוצים — זה לא אומר שהכול אבוד. זה אומר שגם הם בני אדם.</li>
+        <li>הרגש שלהם הוא לא האחריות שלך.</li>
+        <li>מותר לך להיות מושפע/ת מזה. זה באמת מלחיץ.</li>
+      </ul>
+
+      <h3>מה כן אפשר לעשות</h3>
+      <ul class="list">
+        <li>להגיד משפט פשוט: “אני גם בלחץ, אפשר שננשום רגע?”</li>
+        <li>לפנות לעוד מבוגר/ת: סבא, דודה, יועצת, שכן מוכר, מדריך/ה.</li>
+        <li>לא לקחת על עצמך תפקיד של “מבוגר אחראי” אם זה גדול עליך.</li>
+        <li>אם צריך — לצאת רגע מהעומס לחדר אחר, לאוזניות, למקלחת, או להודעה לחבר/ה.</li>
+      </ul>
+
+      <div class="callout">
+        אמפתיה להורים זה חשוב. אבל גם אתה צריך גב. שני הדברים יכולים להיות נכונים יחד.
+      </div>
+    </div>
+  `;
+}
+
+function renderAlarm(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>אזעקה, בומים חזקים, ומה עושים עם הגוף</h2>
+      <div class="lead">
+        ברגע שהאזעקה נשמעת והמוח שומע “בומים”, הגוף עלול לעבור להצפה מיידית. זה הגיוני. המטרה היא לא להיות “אמיץ/ה”, אלא לעבור את הרגע הזה עם כמה שיותר כיוון.
+      </div>
+
+      <h3>קודם כל — בטיחות</h3>
+      <ul class="list">
+        <li>כשהאזעקה נשמעת: פועלים לפי ההנחיות ומגיעים למרחב מוגן.</li>
+        <li>לא נשארים “לבדוק רגע”. לא מחכים להרגיש מוכנים.</li>
+        <li>אם אפשר — להיות עם עוד מישהו.</li>
+      </ul>
+
+      <h3>אחרי שהגעתי למקום מוגן — איך מתמודדים עם הבומים?</h3>
+      <div class="quote">
+        אפשר להשתמש בסקרנות פיזיולוגית: במקום רק “להיבהל מהצליל”, לעבור למצב של התבוננות.
+      </div>
+      <ul class="list">
+        <li>הצליל חזק או חלש?</li>
+        <li>הוא קרוב או רחוק?</li>
+        <li>רציף או מקוטע?</li>
+        <li>ארוך או קצר?</li>
+        <li>זה בום אחד או כמה?</li>
+      </ul>
+
+      <div class="lead">
+        למה זה עוזר? כי המוח עובר קצת ממצב של “סכנה מוחלטת” למצב של “אני שם לב למה שאני שומע/ת”. זה לא מבטל פחד — אבל מוריד הצפה.
+      </div>
+
+      <h3>עוד דברים שעוזרים בממ״ד</h3>
+      <ul class="list">
+        <li>להצמיד רגליים לקרקע ולהרגיש את הרצפה.</li>
+        <li>ללחוץ כפות ידיים זו לזו 10 שניות.</li>
+        <li>לשים לב לנשיפה ארוכה יותר מהשאיפה.</li>
+        <li>להגיד לעצמי: עכשיו אני במקום מוגן. אני עובר/ת את הדקה הזאת.</li>
+      </ul>
+    </div>
+  `;
+}
+
+function renderTools(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>כלים שעוזרים באמת</h2>
+      <div class="lead">
+        לא כל כלי מתאים לכל אחד. הרעיון הוא למצוא 2–3 דברים שעוזרים לך בזמן אמת.
+      </div>
+
+      <h3>עש״ן ד״ק — כשהלחץ מציף</h3>
+      <ul class="list">
+        <li><b>עצירה</b> — לעצור לשנייה את ההצפה ולשים לב: אני מוצף/ת עכשיו.</li>
+        <li><b>שרירים</b> — לכווץ אגרופים / כתפיים / רגליים ל-5 שניות ולשחרר.</li>
+        <li><b>נשימה</b> — 4 שניות פנימה, 6 שניות החוצה. עוד פעם. ועוד פעם.</li>
+        <li><b>דיבור עצמי</b> — משפט אחד פשוט: “אני במקום מוגן”, “הגל הזה יעבור”, “אני לא לבד”.</li>
+        <li><b>קדימה</b> — צעד קטן: לשתות מים, לשלוח הודעה, לעבור חדר, לקרוא למישהו.</li>
+      </ul>
+
+      <h3>כלים נוספים</h3>
+      <ul class="list">
+        <li>הפסקה מחדשות או מגלילה אינסופית.</li>
+        <li>מוזיקה מוכרת שמייצבת אותך.</li>
+        <li>מקלחת חמה / קרה לפי מה שעוזר לך.</li>
+        <li>משפט אמיתי, לא מזויף: “קשה לי, ואני עדיין מצליח/ה לעבור את זה.”</li>
+        <li>לא להישאר לבד עם הכול אם זה נהיה גדול מדי.</li>
+      </ul>
+
+      <div class="callout">
+        כלל אצבע: הגוף קודם, הראש אחר כך.
+      </div>
+    </div>
+  `;
+}
+
+function renderScenario(){
+  document.getElementById('home').innerHTML = '';
+  const s = scenarios[state.simIndex];
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>${s.title}</h2>
+      <div class="lead">${s.q}</div>
+      ${!state.feedback ? s.choices.map((c,i)=>`<button class="scenarioChoice" onclick="answerScenario(${i})">${c.t}</button>`).join('') : `
+        <div class="feedback ${state.feedback.ok ? 'ok' : 'no'}">
+          <div><b>${state.feedback.ok ? '✔ נכון' : '✖ לא מדויק'}</b></div>
+          <div>${state.feedback.tip}</div>
+          <div class="small">💡 ${s.learn}</div>
+          <button class="primary" onclick="nextScenario()">${state.simIndex < scenarios.length-1 ? 'להמשך' : 'סיימתי'}</button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function answerScenario(i){
+  state.feedback = scenarios[state.simIndex].choices[i];
+  render();
+}
+
+function nextScenario(){
+  if(state.feedback && state.feedback.ok && state.simIndex >= state.simDone){
+    state.simDone++;
+  }
+  state.feedback = null;
+  if(state.simIndex < scenarios.length-1){
+    state.simIndex++;
+    state.screen = 'scenario';
+  }else{
+    state.simIndex = 0;
+    state.screen = 'home';
+  }
+  updateProgress();
+  render();
+}
+
+function renderDistress(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>כמה זה קשה לי עכשיו?</h2>
+      <div class="lead">סמן/י מה רמת המצוקה שלך מ-1 עד 10. אין תשובה “נכונה”. זו רק בדיקה עצמית.</div>
+      <div class="rangeWrap">
+        <input type="range" min="1" max="10" value="5" oninput="setDistress(this.value)">
+        <div class="meter" id="distressNum">5</div>
+        <div class="lead" id="distressText">קשה, אבל אני עדיין מצליח/ה לחשוב.</div>
+      </div>
+      <div class="callout" id="distressAction">
+        אם את/ה באזור 1–4: לשמור על עצמך, קצת חדשות ופחות מדי.<br>
+        אם את/ה באזור 5–7: עצירה + שרירים + נשימה + פנייה למישהו.<br>
+        אם את/ה באזור 8–10: לא להישאר לבד עם זה. לפנות עכשיו לאדם בטוח.
+      </div>
+    </div>
+  `;
+}
+
+function setDistress(v){
+  const num = document.getElementById('distressNum');
+  const text = document.getElementById('distressText');
+  num.textContent = v;
+  if(v <= 3) text.textContent = 'יש לחץ, אבל אני די מחזיק/ה.';
+  else if(v <= 5) text.textContent = 'אני מרגיש/ה עומס, וצריך לשים לב לעצמי.';
+  else if(v <= 7) text.textContent = 'זה כבר די מציף, ואני צריך/ה כלי הרגעה עכשיו.';
+  else text.textContent = 'זה חזק מאוד עכשיו. לא כדאי להישאר עם זה לבד.';
+}
+
+function renderSOS(){
+  document.getElementById('home').innerHTML = '';
+  document.getElementById('view').innerHTML = `
+    <div class="toolbar"><button class="backBtn" onclick="backHome()">חזרה</button></div>
+    <div class="card">
+      <h2>עצור רגע</h2>
+      <div class="lead">
+        אם קשה לך עכשיו מאוד — לא צריך “להסתדר לבד”.
+      </div>
+      <ol class="list">
+        <li>תלחץ/י את שתי כפות הרגליים לרצפה.</li>
+        <li>שאיפה 4 שניות, נשיפה 6 שניות.</li>
+        <li>תשלח/י הודעה למישהו: “קשה לי עכשיו, אפשר לדבר?”</li>
+        <li>אם יש מבוגר קרוב — תגיד/י בקול: אני צריך/ה אותך עכשיו.</li>
+      </ol>
+      <div class="warn">
+        אם יש סכנה מיידית או תחושה שלא בטוח לך עם עצמך — פונים מיד למבוגר, למוקד חירום, או לעזרה מקצועית.
+      </div>
+    </div>
+  `;
+}
+
+function render(){
+  if(state.screen === 'home') return renderHome();
+  if(state.screen === 'map') return renderMap();
+  if(state.screen === 'signs') return renderSigns();
+  if(state.screen === 'normal') return renderNormal();
+  if(state.screen === 'long') return renderLong();
+  if(state.screen === 'parents') return renderParents();
+  if(state.screen === 'alarm') return renderAlarm();
+  if(state.screen === 'tools') return renderTools();
+  if(state.screen === 'scenario') return renderScenario();
+  if(state.screen === 'distress') return renderDistress();
+  if(state.screen === 'sos') return renderSOS();
+}
+
+renderHome();
+updateProgress();
+</script>
+</body>
+</html>
